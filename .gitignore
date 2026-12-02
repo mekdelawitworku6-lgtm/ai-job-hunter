@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Telegram session files (NEVER commit)
+*.session
+*.session-journal
+sessions/
+
+# Uploaded CVs & private user data (NEVER commit)
+cv_storage/
+uploads/
+storage/
+
+# Node / Next.js frontend
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+frontend/next-env.d.ts
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

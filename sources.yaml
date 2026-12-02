@@ -1,0 +1,26 @@
+# Seed list of initial job sources loaded on first run.
+# Add or pause sources via the Dashboard, /addsource bot command, or this file.
+sources:
+  - name: Afriwork
+    type: telegram_channel
+    identifier: "@afriwork"
+    enabled: false
+    keywords: []
+
+  - name: GeezJobs
+    type: telegram_channel
+    identifier: "@geezjobs"
+    enabled: false
+    keywords: []
+
+  - name: HaHuJobs
+    type: telegram_channel
+    identifier: "@hahujobs"
+    enabled: false
+    keywords: []
+
+  - name: Ethiojobs
+    type: website
+    identifier: "https://www.ethiojobs.net"
+    enabled: false
+    keywords: []
