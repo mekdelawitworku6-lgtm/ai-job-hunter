@@ -1,5 +1,6 @@
-# Caddy HTTPS reverse proxy for VPS deployment (replace jobs.yourdomain.com with your domain).
-jobs.yourdomain.com {
+# Caddy HTTPS reverse proxy. Set JBH_DOMAIN in infrastructure/.env on the VPS
+# (e.g. JBH_DOMAIN=jobs.example.com). Defaults to localhost for local use.
+{$JBH_DOMAIN:localhost} {
     handle /api/* {
         reverse_proxy backend:8000
     }

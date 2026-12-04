@@ -1,0 +1,24 @@
+# Never bake secrets or local state into images
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+sessions/
+cv_storage/
+uploads/
+storage/
+backups/
+
+# Local virtualenvs & caches (image pip-installs its own)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# VCS & test artifacts
+.git/
+tests/

@@ -26,11 +26,36 @@ Private platform that collects vacancies from Telegram channels, websites, and L
    cd backend
    .\.venv\Scripts\pytest
    ```
+4. Run browser (Playwright) tests:
+   ```powershell
+   cd frontend
+   npm ci
+   npm run test:e2e:install   # one-time: install Chromium
+   npm run test:e2e           # starts Next.js automatically
+   ```
 
 ## Docker Compose (Full Stack w/ Python 3.12 & PostgreSQL)
 
 ```powershell
 docker compose -f infrastructure/docker-compose.yml up --build
+```
+
+The stack includes a Caddy HTTPS reverse proxy on ports 80/443. It routes `/api/*` and
+`/health` to the backend and everything else to the frontend. Set your domain in
+`infrastructure/.env` (gitignored) before deploying to a VPS:
+
+```dotenv
+JBH_DOMAIN=jobs.example.com
+```
+
+Without `JBH_DOMAIN`, Caddy serves `localhost` with an internal certificate for local testing.
+The frontend uses the relative API base `/api/v1` by default; override
+`NEXT_PUBLIC_API_BASE_URL` at build time only if you need to call the API directly.
+
+Generate a fresh `SECRET_KEY` for production (never commit it):
+
+```powershell
+python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
 ## Security Rules

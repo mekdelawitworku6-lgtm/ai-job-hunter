@@ -2,6 +2,8 @@
 
 **Stack Choice:** Python 3.12+ Modular Monolith (`FastAPI` + `SQLAlchemy` + `Alembic` + `Telethon` + `aiogram` + `APScheduler`) + `PostgreSQL` + `Next.js` dashboard, packaged with `Docker Compose`.
 
+**Status (2026-12-04):** Sprints 0–4 implemented. Backend: 10/10 tests pass. Frontend: typecheck + production build pass, 6 Playwright E2E tests pass. Full stack verified locally in Docker Compose, including the Caddy HTTPS reverse proxy. Production images hardened: `backend/.dockerignore` + `frontend/.dockerignore` keep `.env`, `*.session`, `.venv`, `node_modules`, CVs, and caches out of image layers; `sources.yaml` is mounted read-only into the worker so first-run seeding works in Docker. Remaining pre-launch work: supply `ANTHROPIC_API_KEY` (if AI explanations are wanted; app degrades gracefully without it), point `JBH_DOMAIN` at your domain, generate a fresh `SECRET_KEY` on the VPS (plus `POSTGRES_PASSWORD`, `APP_ENV=production`, `DEBUG=false`), run one-time interactive Telethon login (`python -m app.modules.job_collector.login_telegram`), schedule `infrastructure/backup-db.sh`, and verify the full stack on the VPS.
+
 ---
 
 ## Phase 0 — Environment & Foundation (Completed)
