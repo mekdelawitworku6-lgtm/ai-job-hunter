@@ -10,8 +10,6 @@ venv/
 .mypy_cache/
 
 # Secrets & local environment
-.env
-.env.*
 !.env.example
 
 # Telegram session files (NEVER commit)
@@ -39,3 +37,5 @@ frontend/blob-report/
 *.log
 .DS_Store
 Thumbs.db
+.neon
+config.bat

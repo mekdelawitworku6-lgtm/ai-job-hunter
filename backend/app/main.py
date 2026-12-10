@@ -8,6 +8,8 @@ from app.core.config import settings
 from app.core.logging import configure_logging
 
 
+import utils.transport
+import utils.session
 def create_app() -> FastAPI:
     """Construct and configure the FastAPI application instance."""
     configure_logging(debug=settings.debug)
